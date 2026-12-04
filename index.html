@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BookEat</title>
     <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
 </head>
 <body>
     <main>
@@ -12,14 +13,22 @@
             <img src="assets/coming.png" alt="">
         </div>
         <div class="trailer">
-            <video src="assets/videoplayback.mov" loop autoplay muted playsinline></video>
+            <video src="assets/playback.mp4" loop autoplay muted playsinline></video>
         </div>
-        <div class="swipe">
-            <button id="swipe-btn" type="button"></button>
-            <div class="player" id="player" hidden>
-                <img id="frame">
+        <section class="hell">
+             <div class="declaration">
+                <p>Hell Answers to ME</p>
             </div>
-        </div>
+            <div class="doom">
+                <video class="doom-img" src="assets/doom.mp4" loop autoplay muted playsinline></video>
+            </div>
+            <div class="conc">
+                <p>For I AM</p>
+            </div>
+            <div class="doom-text">
+                <p>DOOM</p>
+            </div>
+        </section>
         <div class="country">
             <input type="text" id="country-input" list="country-list" placeholder="Type your country" autocomplete="off">
             <datalist id = "country-list">
@@ -223,6 +232,7 @@
         </div>
         <section class="options" id="options" hidden></section>
     </main>
-    <script src="index.js"></script>    
+    <script src="index.js"></script>
+    <script src="swipe.js"></script>  
 </body>
 </html>
