@@ -6,16 +6,6 @@ body{
 main{
     padding-top: 100px;
 }
-.trailer{
-    width: 100%;
-    max-width:fit-content;
-    margin-bottom: 10px;
-}
-.trailer video {
-    width: 100%;
-    height: auto;   
-    display: block;
-}
 .heading{
     height: 100px;
     display: grid;
@@ -26,7 +16,7 @@ main{
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 1;
+    z-index: 2;
 }
 .heading img{
     width: 400px;
@@ -105,53 +95,263 @@ main{
     text-align: center;
     color: grey;
 }
-.declaration,.conc{
+.hell{
+    position: relative;
+    overflow: hidden;
+    margin: 0;
+    padding: 20px 16px 20px;
     text-align: center;
-    font-family: 'Cinzel', Impact, sans-serif;
+    background: radial-gradient(ellipse at 50% 30%, rgb(255 40 0/ 35%), transparent 60%),
+                radial-gradient(ellipse at 50% 100%, rgb(0 255 100/ 18%), transparent 55%),
+                rgb(0 0 0);
 }
-.doom-text{
-    font-family: sans-serif;
+.hell > *{
+    position: relative;
+    z-index: 1;
+}
+.hell::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.8;
+    background-image: radial-gradient(2px 2px at 10% 90%, rgb(255, 122, 24), transparent),
+                      radial-gradient(2px 2px at 30% 80%, rgb(255, 179, 71), transparent),
+                      radial-gradient(3px 3px at 50% 95%, rgb(255, 69, 0), transparent),
+                      radial-gradient(2px 2px at 70% 85%, rgb(255, 122, 24), transparent),
+                      radial-gradient(2px 2px at 90% 92%, rgb(255, 179, 71), transparent);
+    background-size: 100% 100%;
+    animation: embers 6s linear infinite;
+}
+@keyframes embers{
+    from{
+        transform: translateY(0);
+        opacity: 0.9;
+    }
+    to{
+        transform: translateY(-120px);
+        opacity: 0;
+    }
+}
+.hell > .side{
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: clamp(60px, 14vw, 220px);
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: space-evenly;
+    pointer-events: none;
+}
+.hell > .side-left{
+    left: 0;
+}
+.hell > .side-right{
+    right: 0;
+}
+.side::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgb(255, 42, 0),
+        transparent
+    );
+    box-shadow: 0 0 15px rgb(255 42 0 / 80%);
+}
+.side-left::before{
+    right: 0;
+}
+.side-right::before{
+    left: 0;
+}
+.rune{
+    position: relative;
+    width: clamp(40px, 7vw, 110px);
+    aspect-ratio: 1;
+    border: 2px dashed rgb(255 42 0 / 70%);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgb(255 42 0 / 40%);
+    animation: spin 18s linear infinite;
+}
+.rune::after{
+    content: "";
+    position: absolute;
+    inset: 22%;
+    border: 2px solid rgb(255 140 0 / 70%);
+    transform: rotate(45deg);
+    animation: spin 10s linear infinite reverse;
+}
+.rune-small{
+    width: clamp(24px, 4vw, 60px);
+    animation-duration: 12s;
+    animation-direction: reverse;
+}
+@keyframes spin{
+    to{
+        transform: rotate(360deg);
+    }
+}
+@media (max-width: 800px){
+    .hell > .side{
+        display: none;
+    }
+}
+@media (prefers-reduced-motion: reduce){
+    .rune,
+    .rune::after{
+        animation: none;
+    }
+}
+.declaration, .conc{
+    font-family: 'Cinzel', Impact, serif;
 }
 .declaration p{
-    display: inline-block;
-    color: red;
-    --webkit-text-stroke: 1px limegreen;
-    font-size: 60px;
-    font-weight: bold;
+    margin: 0 0 36px;
+    font-size: clamp(38px, 9vw, 92px);
     font-weight: 900;
-    margin: 16px 0;
-}
-.conc p{
-    display: inline-block;
-    color: red;
-    --webkit-text-stroke: 1px limegreen;
-    font-size: 80px;
-    font-weight: bold;
-    font-weight: 900;
-    margin: 16px 0;
-}
-.doom{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 16px 0;
-}
-.doom-text p{
-    margin: 5px 0px;
-    display: inline-block;
-    font-size: 140px;
-    font-weight: bold;
-    letter-spacing: 5px;
-    background: linear-gradient(to bottom, white, silver, gray, silver);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    line-height: 1.05;
+    background: linear-gradient(
+        to top,
+        rgb(255, 26, 0) 10%,
+        rgb(255, 140, 0) 55%,
+        rgb(255, 234, 176) 100%
+    );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    filter: drop-shadow(0 0 14px rgb(255 60 0 / 75%));
+    animation: flicker 3s infinite;
+}
+@keyframes flicker{
+    0% {opacity: 1;}
+    45% {opacity: 0.92;}
+    50% {opacity: 0.7;}
+    55% {opacity: 1;}
+    80% {opacity: 0.95;}
+    100% {opacity: 1;}
+}
+.doom{
+    position: relative;
+    width: min(360px, 82vw);
+    margin: 0 auto 40px;
+    overflow: hidden;
+    border: 2px solid rgb(251, 29, 29);
+    border-radius: 14px;
+    box-shadow: 
+         0 0 25px rgb(255 42 0 / 80%),
+         0 0 80px rgb(255 42 0 / 40%),
+         inset 0 0 30px rgb(0 0 0 / 90%);
+    animation: pulse 2.5s ease-in-out infinite;
 }
 .doom-img{
-    border-radius: 10px;
-    width: 350px;
+    display: block;
+    width: 500px;
+    max-width: 100%;
     height: auto;
+}
+.doom::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: 
+        repeating-linear-gradient(
+            to bottom,
+            rgb(0 0 0 / 18%) 0px,
+            rgb(0 0 0 / 18%) 2px,
+            transparent 2px,
+            transparent 4px
+        ),
+        radial-gradient(
+            ellipse at center,
+            transparent 55%,
+            rgb(0 0 0 / 75%) 100%
+        );
+}
+@keyframes pulse{
+    0%, 100%{
+        box-shadow: 
+            0  0 25px rgba(255, 42, 0/ 80%),
+            0  0 80px rgb(255 42 0 / 40%),
+            inset 0  0 30px rgb(0 0 0 / 90%);
+    }
+    50% {
+        box-shadow: 0  0 40px rgb(255 42 0 / 100%),
+                    0  0 120px rgb(255 42 0 / 60%),
+                    inset 0  0 30px rgb(255 42 0 / 90%);
+    }
+}
+.conc p{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 0;
+    font-size: clamp(18px, 4vw, 34px);
+    font-weight: 700;
+    letter-spacing: 0.55em;
+    text-transform: uppercase;
+    color: rgb(232, 232, 232);
+    text-shadow: 0 0 10px rgb(255 255 255 / 40%);
+}
+.conc p::before, .conc p::after{
+    content: "";
+    flex: 0 1 90px;
+    height: 2px;
+}
+.conc p::before{
+    background: linear-gradient(to right, transparent, rgb(255, 42, 0));
+}
+.conc p::after{
+    background: linear-gradient(to left, transparent, rgb(255, 42, 0));
+}
+.doom-text{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.doom-text p{
+    margin: 0;
+    font-family: 'Cinzel', Impact, serif;
+    font-size: clamp(90px, 24vw, 260px);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    background: linear-gradient(
+        to bottom, rgb(255, 255, 255) 0%,
+        rgb(201, 201, 201) 35%,
+        rgb(107, 107, 107) 55%,
+        rgb(216, 216, 216) 75%,
+        rgb(138, 138, 138) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: doomGlow 3s ease-in-out infinite alternate;   
+}
+@keyframes doomGlow{
+    from{
+        filter: 
+        drop-shadow(0 0 12px rgb(255 30 0 / 80%))
+        drop-shadow(0 0 40px rgb(255 30 0 / 40%));
+    }
+    to{
+        filter: drop-shadow(0 0 12px rgb(0 255 100 / 70%))
+                drop-shadow(0 0 50px rgb(0 255 100 / 35%));
+    }
+}
+@media (prefers-reduced-motion: reduce){
+    .hell::before,
+    .declaration p,
+    .doom,
+    .doom-text p{
+        animation: none;
+    }
 }
