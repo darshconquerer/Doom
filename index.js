@@ -1,3 +1,7 @@
+if('scrollRestoration' in history){
+    history.scrollRestoration = 'manual';
+}
+
 const input = document.getElementById('country-input');
 const list = document.getElementById('country-list');
 const optionsEl = document.getElementById('options');
@@ -87,7 +91,7 @@ function showSites(){
         for(let i = 0; i < results.length; i++){
             html += '<a class="card" href="' + results[i].url + '" target="_blank" rel="noopener noreferrer">';
             html += '<h3>' + results[i].name + '</h3>';
-            html += '<span>Visit site -></span>';
+            html += '<span>Visit site =></span>';
             html += '</a>';
         }
     }
@@ -98,14 +102,16 @@ input.addEventListener('input', showSites);
 
 const scrollBtn = document.getElementById('scroll-down');
 
-if(scrollBtn){
-    scrollBtn.addEventListener('click', function(){
+scrollBtn.forEach(function(btn){
+    btn.addEventListener('click', function(){
         document.querySelector('.country').scrollIntoView({
             behavior: 'smooth',
             block: 'center'
         });
     });
-    window.addEventListener('scroll', function(){
+});
+window.addEventListener('scroll', function(){
+    scrollBtns.forEach(function(btn){
         if(window.scrollY > 80){
             scrollBtn.classList.add('hidden');
         }
@@ -113,4 +119,4 @@ if(scrollBtn){
             scrollBtn.classList.remove('hidden');
         }
     });
-}
+});

@@ -16,12 +16,28 @@
             <div class="side side-left">
                 <div class="rune"></div>
                 <div class="rune rune-small"></div>
-                <div class="rune"></div>
+                <button class="scroll-down" id="scroll-down" type="button" aria-label="Scroll down to country selection">
+                    <span class="mouse">
+                        <span class="wheel"></span>
+                    </span>
+                    <span class="chevrons">
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
             </div>
             <div class="side side-right">
                 <div class="rune"></div>
                 <div class="rune rune-small"></div>
-                <div class="rune"></div>
+                <button class="scroll-down" id="scroll-down" type="button" aria-label="Scroll down to country selection">
+                    <span class="mouse">
+                        <span class="wheel"></span>
+                    </span>
+                    <span class="chevrons">
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
             </div>
              <div class="declaration">
                 <p>Hell Answers to ME</p>
@@ -36,15 +52,46 @@
                 <p>DOOM</p>
             </div>
         </section>
-        <button class="scroll-down" id="scroll-down" type="button" aria-label="Scroll down to country selection">
-            <span class="mouse">
-                <span class="wheel"></span>
-            </span>
-            <span class="chevrons">
-                <span></span>
-                <span></span>
-            </span>
-        </button>
+        <section class="details">
+            <p class="details-label">Arrives December 18, 2026</p>
+            <div class="countdown">
+                <div class="time-box"><span id="cd-days">00</span><small>Days</small></div>
+                <div class="time-box"><span id="cd-hours">00</span><small>Hours</small></div>
+                <div class="time-box"><span id="cd-minutes">00</span><small>Minutes</small></div>
+                <div class="time-box"><span id="cd-seconds">00</span><small>Seconds</small></div>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h3>Pick your country</h3>
+                    <p>Type it into the box below</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h3>Choose a cinema</h3>
+                    <p>See the booking sites for your country</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h3>Book your set</h3>
+                    <p>Finish the booking on the cinema's site</p>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number" id="stat-countries">0</span>
+                    <small>countries with booking links</small>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="stat-sites">0</span>
+                    <small>booking sites listed</small>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="stat-blocked">0</span>
+                    <small>countries not releasing</small>
+                </div>
+            </div>
+        </section>
         <div class="country">
             <input type="text" id="country-input" list="country-list" placeholder="Type your country" autocomplete="off">
             <datalist id="country-list">

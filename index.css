@@ -4,7 +4,8 @@ html{
 body{
     margin: 0;
     box-sizing: border-box;
-    background-color: black;
+    background-color: rgb(8, 5, 5);
+    font-family: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 main{
     padding-top: 100px;
@@ -19,7 +20,7 @@ main{
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 2;
+    z-index: 3;
 }
 .heading img{
     width: 400px;
@@ -32,28 +33,28 @@ main{
     display: grid;
     justify-content: center;
     align-items: center;
-    margin-top: 10px;
+    margin-top: 40px;
     scroll-margin-top: 140px;
 }
 .country input{
-    width: 150px;
-    padding: 14px 20px;
-    font-size: 14px;
+    width: 220px;
+    padding: 14px 22px;
+    font-family: inherit;
+    font-size: 16px;
     color: white;
     background: black;
     border: 2px solid yellow;
-    border-radius: 999px;
+    border-radius: 100%;
     outline: none;
     text-align: center;
     transition: box-shadow .2s, background .2s;
 }
 .country input::placeholder{
-    /* background: gray; */
     color: white;
 } 
 .country input:focus{
-    background: black;
-    box-shadow: 0 0 0 2px rgba(255, 255, 0.3), 0 0 20px rgba(255, 255, 0.5);
+    border-color: rgb(255, 180, 60);
+    box-shadow: 0 0 0 4px rgba(255, 140, 0, 0.25);
 }
 .options{
     display: grid;
@@ -62,7 +63,6 @@ main{
     margin: 0 auto;
     padding: 24px;
     max-width: 1000px;
-    font-family: sans-serif;
 }
 .options[hidden]{
     display: none;
@@ -72,6 +72,8 @@ main{
     color: white;
     text-align: center;
     margin: 0;
+    font-family: 'Cinzel', Impact, serif;
+    letter-spacing: 0.08rm;
 }
 .card{
     display: block;
@@ -85,19 +87,25 @@ main{
 }
 .card:hover{
     transform: translate(0, -4px);
-    border-color: yellow;
+    border-color: orange;
 }
 .card h3{
     margin: 0 0 12px;
+    font-size: 20px;
 }
 .card span{
-    color: yellow;
+    color: orange;
     font-weight: bold;
 }
 .empty{
     grid-column: 1/-1;
     text-align: center;
     color: grey;
+}
+.not-releasing{
+    color: rgb(255, 60, 30);
+    font-size: 20px;
+    font-weight: bold;
 }
 .hell{
     position: relative;
@@ -112,30 +120,6 @@ main{
 .hell > *{
     position: relative;
     z-index: 1;
-}
-.hell::before{
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.8;
-    background-image: radial-gradient(2px 2px at 10% 90%, rgb(255, 122, 24), transparent),
-                      radial-gradient(2px 2px at 30% 80%, rgb(255, 179, 71), transparent),
-                      radial-gradient(3px 3px at 50% 95%, rgb(255, 69, 0), transparent),
-                      radial-gradient(2px 2px at 70% 85%, rgb(255, 122, 24), transparent),
-                      radial-gradient(2px 2px at 90% 92%, rgb(255, 179, 71), transparent);
-    background-size: 100% 100%;
-    animation: embers 6s linear infinite;
-}
-@keyframes embers{
-    from{
-        transform: translateY(0);
-        opacity: 0.9;
-    }
-    to{
-        transform: translateY(-120px);
-        opacity: 0;
-    }
 }
 .hell > .side{
     position: absolute;
@@ -180,8 +164,7 @@ main{
     aspect-ratio: 1;
     border: 2px dashed rgb(255 42 0 / 70%);
     border-radius: 50%;
-    box-shadow: 0 0 20px rgb(255 42 0 / 40%);
-    animation: spin 18s linear infinite;
+    animation: spin 90s linear infinite;
 }
 .rune::after{
     content: "";
@@ -189,11 +172,11 @@ main{
     inset: 22%;
     border: 2px solid rgb(255 140 0 / 70%);
     transform: rotate(45deg);
-    animation: spin 10s linear infinite reverse;
+    animation: spinDiamond 60s linear infinite reverse;
 }
 .rune-small{
     width: clamp(24px, 4vw, 60px);
-    animation-duration: 12s;
+    animation-duration: 70s;
     animation-direction: reverse;
 }
 @keyframes spin{
@@ -201,15 +184,12 @@ main{
         transform: rotate(360deg);
     }
 }
-@media (max-width: 800px){
-    .hell > .side{
-        display: none;
+@keyframes spinDiamond{
+    from{
+        transform: rotate(45deg);
     }
-}
-@media (prefers-reduced-motion: reduce){
-    .rune,
-    .rune::after{
-        animation: none;
+    to{
+        transform: rotate(405deg);
     }
 }
 .declaration, .conc{
@@ -269,27 +249,25 @@ main{
     background: 
         repeating-linear-gradient(
             to bottom,
-            rgb(0 0 0 / 18%) 0px,
-            rgb(0 0 0 / 18%) 2px,
+            rgb(0 0 0 / 10%) 0px,
+            rgb(0 0 0 / 10%) 2px,
             transparent 2px,
             transparent 4px
         ),
         radial-gradient(
             ellipse at center,
             transparent 55%,
-            rgb(0 0 0 / 75%) 100%
+            rgb(0 0 0 / 70%) 100%
         );
 }
 @keyframes pulse{
     0%, 100%{
         box-shadow: 
-            0  0 25px rgba(255, 42, 0/ 80%),
-            0  0 80px rgb(255 42 0 / 40%),
+            0  0 25px rgba(255 42 0 / 45%),
             inset 0  0 30px rgb(0 0 0 / 90%);
     }
     50% {
-        box-shadow: 0  0 40px rgb(255 42 0 / 100%),
-                    0  0 120px rgb(255 42 0 / 60%),
+        box-shadow: 0  0 40px rgb(255 42 0 / 70%),
                     inset 0  0 30px rgb(255 42 0 / 90%);
     }
 }
@@ -301,10 +279,9 @@ main{
     margin: 0;
     font-size: clamp(18px, 4vw, 34px);
     font-weight: 700;
-    letter-spacing: 0.55em;
+    letter-spacing: 0.5em;
     text-transform: uppercase;
-    color: rgb(232, 232, 232);
-    text-shadow: 0 0 10px rgb(255 255 255 / 40%);
+    color: white;
 }
 .conc p::before, .conc p::after{
     content: "";
@@ -338,23 +315,214 @@ main{
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: doomGlow 3s ease-in-out infinite alternate;   
+    animation: doomGlow 5s ease-in-out infinite alternate;   
 }
 @keyframes doomGlow{
     from{
-        filter: 
-        drop-shadow(0 0 12px rgb(255 30 0 / 80%))
-        drop-shadow(0 0 40px rgb(255 30 0 / 40%));
+        filter: drop-shadow(0 0 10px rgb(0 255 100 / 65%))
+                drop-shadow(0 0 34px rgb(0 255 100 / 30%));
     }
     to{
-        filter: drop-shadow(0 0 12px rgb(0 255 100 / 70%))
+        filter: drop-shadow(0 0 12px rgb(0 255 100 / 75%))
                 drop-shadow(0 0 50px rgb(0 255 100 / 35%));
+    }
+}
+.scroll-down{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: opacity 0.4s;
+}
+.scroll-down.hidden{
+    opacity: 0;
+    pointer-events: none;
+}
+.mouse{
+    position: relative;
+    width: 26px;
+    height: 44px;
+    border: 2px solid rgb(255, 42, 0);
+    border-radius: 14px;
+}
+.wheel{
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 4px;
+    height: 8px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: rgb(255, 140, 0);
+    animation: wheel 2s ease-in-out infinite;
+}
+@keyframes wheel{
+    0%{
+        transform: translate(0, 0);
+        opacity: 1;
+    }
+    100%{
+        transform: translateY(16px);
+        opacity: 0;
+    }
+}
+.chevrons{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.chevrons span{
+    display: block;
+    width: 14px;
+    height: 14px;
+    margin-top: -6px;
+    border-right: 2px solid rgb(255, 42, 0);
+    border-bottom: 2px solid rgb(255, 42, 0);
+    transform: rotate(45deg);
+    animation: chevron 2s ease-in-out infinite;
+}
+.chevrons span:nth-child(2){
+    animation-delay: 0.25s;
+}
+@keyframes chevron{
+    0%{
+        opacity: 0;
+        transform: translateY(-6px) rotate(45deg);
+    }
+    50%{
+        opacity: 1;
+    }
+    100%{
+        opacity: 0;
+        transform: translateY(6px) rotate(45deg);
+    }
+}
+.details{
+    padding: 50px 16px 30px;
+    text-align: center;
+    font-family: 'Cinzel', Impact, serif;
+    border-top: 1px solid rgb(255, 42, 0 / 60%);
+    background: linear-gradient(to bottom, rgb(20, 5, 5), rgb(10, 3, 3) 60%);
+}
+.details-label{
+    margin: 0 0 20px;
+    font-size: clamp(16px, 3vw, 25px);
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgb(255, 140, 0);
+}
+.countdown{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 50px;
+}
+.time-box{
+    min-width: 84px;
+    padding: 14px 10px;
+    border: 2px solid rgb(0, 255, 100 / 45%);
+    border-radius: 12px;
+    background: black;
+    box-shadow: 0 0 14px rgb(0 255 100 / 18%);
+}
+.time-box span{
+    display: block;
+    font-size: clamp(32px, 7vw, 56px);
+    font-weight: 900;
+    line-height: 1;
+    color: rgb(0, 255, 100);
+    text-shadow: 0 0 10px rgb(0 255 100 / 45%);
+}
+.time-box small,
+.stat small{
+    display: block;
+    margin-top: 6px;
+    font-family: 'Barlow', system-ui, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgb(255, 140, 0);
+}
+.time-box small{
+    color: rgb(101, 201, 101);
+}
+.steps{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    max-width: 900px;
+    margin: 0 auto 56px;
+}
+.step{
+    padding: 22px 18px;
+    border: 1px solid rgb(255 42 0 / 60%);
+    border-radius: 12px;
+    background: black;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.step:hover{
+    transform: translateY(-4px);
+}
+.step-number{
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    line-height: 38px;
+    margin-bottom: 10px;
+    border: 2px solid rgb(255, 140, 0);
+    border-radius: 50%;
+    font-weight: 900;
+    color: rgb(255, 140, 0);
+}
+.step h3{
+    margin: 0 0 8px;
+    color: white;
+}
+.step p{
+    margin: 0;
+    font-family: sans-serif;
+    font-size: 14px;
+    color: lightgrey;
+}
+.stats{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+.stat-number{
+    display: block;
+    font-size: clamp(36px, 7vw, 60px);
+    font-weight: 900;
+    color: rgb(255, 42, 0);
+}
+@media (max-width: 800px){
+    .hell > .side{
+        display: none;
+    }
+}
+@media (prefers-reduced-motion: reduce){
+    .rune,
+    .rune::after{
+        animation: none;
     }
 }
 @media (prefers-reduced-motion: reduce){
     .hell::before,
     .declaration p,
     .doom,
+    .rune,
+    .rune::after,
+    .wheel,
+    .chevrons span,
     .doom-text p{
         animation: none;
     }
