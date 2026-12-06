@@ -61,6 +61,9 @@ main{
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 16px;
     margin: 0 auto;
+    scroll-margin-top: 120px;
+    min-height: 70vh;
+    align-content: start;
     padding: 24px;
     max-width: 1000px;
 }
@@ -92,9 +95,10 @@ main{
 .card h3{
     margin: 0 0 12px;
     font-size: 20px;
+    color: lightgray;
 }
 .card span{
-    color: orange;
+    color: rgb(78, 232, 78);
     font-weight: bold;
 }
 .empty{
@@ -431,7 +435,6 @@ main{
     border: 2px solid rgb(0, 255, 100 / 45%);
     border-radius: 12px;
     background: black;
-    box-shadow: 0 0 14px rgb(0 255 100 / 18%);
 }
 .time-box span{
     display: block;
@@ -439,7 +442,7 @@ main{
     font-weight: 900;
     line-height: 1;
     color: rgb(0, 255, 100);
-    text-shadow: 0 0 10px rgb(0 255 100 / 45%);
+    text-shadow: 0 0 10px rgb(0 255 100 / 15%);
 }
 .time-box small,
 .stat small{
