@@ -240,6 +240,121 @@ const sites = {
         { name: "CGV Cinemas Vietnam", url: "https://www.cgv.vn/" },
         { name: "Lotte Cinema", url: "https://www.lottecinemavn.com/" },
         { name: "Galaxy Cinema", url: "https://www.galaxycine.vn/" }
+    ],
+    "Azerbaijan": [
+        {name: "CinemaPlus", url: "https://www.cinemaplus.az/"}
+    ],
+    "Bangladesh": [
+        {name: "Star Cineplex", url: "https://www.starcineplex.com/"}
+    ],
+    "Bolivia": [
+        {name: "Cinemark", url: "https://www.cinemark.com.bo/"}
+    ],
+    "Bulgaria": [
+        {name: "Cinema City", url: "https://www.cinemacity.bg/"}
+    ],
+    "Costa Rica": [
+        {name: "Cinepolis", url: "https://cinepolis.com/"}
+    ],
+    "Croatia": [
+        {name: "Cineplexx", url: "https://www.cineplexx.hr/"},
+        {name: "CineStar", url: "https://www.cinestarcinemas.hr/"}
+    ],
+    "Czech Republic": [
+        {name: "Cinema City", url: "https://www.cinemacity.cz/"}
+    ],
+    "Denmark": [
+        {name: "Nordisk Film Biografer", url: "https://www.nfbio.dk/"}
+    ],
+    "Dominican Republic": [
+        {name: "Caribbean Cinemas", url: "https://www.caribbeancinemas.com/"}
+    ],
+    "Ecuador": [
+        {name: "Cinemark", url: "https://www.cinemark.com.ec/"}
+    ],
+    "El Salvador": [
+        {name: "Cinepolis", url: "https://cinepolis.com/"}
+    ],
+    "Estonia": [
+        {name: "Forum Cinemas", url: "https://www.forumcinemas.ee/"}
+    ],
+    "Georgia": [
+        {name: "Cavea", url: "https://cavea.ge/"}
+    ],
+    "Greece": [
+        {name: "Village Cinemas", url: "https://www.villagecinemas.gr/"}
+    ],
+    "Guatemala": [
+        {name: "Cinepolis", url: "https://cinepolis.com/"}
+    ],
+    "Honduras": [
+        {name: "Cinepolis", url: "https://cinepolis.com/"}
+    ],
+    "Iceland": [
+        {name: "Sambio", url: "https://www.sambio.is/"}
+    ],
+    "Jamaica": [
+        {name: "Palace Amusement", url: "https://www.palaceamusement.com/"}
+    ],
+    "Kenya": [
+        {name: "Century Cinemax", url: "https://www.centurycinemax.co.ke/"}
+    ],
+    "Latvia": [
+        {name: "Forum Cinemas", url: "https://www.forumcinemas.lv/"}
+    ],
+    "Lithuania": [
+        {name: "Forum Cinemas", url: "https://www.forumcinemas.lt/"}
+    ],
+    "Luxembourg": [
+        {name: "Kinepolis", url: "https://kinepolis.lu/"}
+    ],
+    "Malta": [
+        {name: "Eden Cinemas", url: "https://www.edencinemas.com.mt/"}
+    ],
+    "Morocco": [
+        {name: "Megarama", url: "https://www.megarama.ma/"}
+    ],
+    "Nepal": [
+        {name: "QFX Cinemas", url: "https://www.qfxcinemas.com/"}
+    ],
+    "Nigeria": [
+        {name: "Filmhouse Cinemas", url: "https://filmhouseng.com/"}
+    ],
+    "North Macedonia": [
+        {name: "Cineplexx", url: "https://www.cineplexx.mk/"}
+    ],
+    "Panama": [
+        {name: "Cinepolis", url: "https://cinepolis.com/"}
+    ],
+    "Paraguay": [
+        {name: "Cinemark", url: "https://www.cinemark.com.py/"}
+    ],
+    "Puerto Rico": [
+        {name: "Caribbean Cinemas", url: "https://www.caribbeancinemas.com/"}
+    ],
+    "Serbia": [
+        {name: "Cineplexx", url: "https://www.cineplexx.rs/"}
+    ],
+    "Slovakia": [
+        {name: "Cinema City", url: "https://www.cinemacity.sk/"}
+    ],
+    "Slovenia": [
+        {name: "Cineplexx", url: "https://www.cineplexx.si/"}
+    ],
+    "Sri Lanka": [
+        {name: "Scope Cinemas", url: "https://www.scopecinemas.com/"}
+    ],
+    "Trinidad and Tobago": [
+        {name: "MovieTowne", url: "https://www.movietowne.com/"}
+    ],
+    "Ukraine": [
+        {name: "Multiplex", url: "https://multiplex.ua/"}
+    ],
+    "Uruguay": [
+        {name: "Movie Cinemas", url: "https://www.movie.com.uy/"}
+    ],
+    "Venezuela": [
+        {name: "Cines Unidos", url: "https://www.cinesunidos.com/"}
     ]
 };
 
@@ -407,7 +522,6 @@ function startStats(){
     statsStarted = true;
     countUp('stat-countries', siteCountries.length);
     countUp('stat-sites', totalSites);
-    countUp('stat-blocked', notReleasing.length);
 }
 if(detailsEl && 'IntersectionObserver' in window){
     new IntersectionObserver(function(entries, observer){
