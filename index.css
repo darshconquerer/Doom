@@ -417,11 +417,35 @@ main{
 }
 .me{
     display: grid;
-    justify-content: right;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-    bottom: 0;
     position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 4px 8px;
+    z-index: 3;
 }
+.ash {
+    justify-self: start;
+    opacity: 0.3;
+}
+.cr {
+    justify-self: end;
+    opacity: 0.3;
+}
+.ash:hover {
+    justify-self: start;
+    opacity: 0.9;
+}
+.cr:hover {
+    justify-self: end;
+    opacity: 0.9;
+}
+.me a {
+    color: white;
+    text-decoration: none;
+}   
 @media (max-width: 800px){
     .hell > .side{
         display: none;
