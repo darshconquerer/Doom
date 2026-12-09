@@ -457,7 +457,8 @@ const countryReleaseDate = {
     "Uruguay": 16,
     "Venezuela": 16,
     "Vietnam": 18
-}
+};
+
 const countries = [];
 for(let i = 0; i < list.options.length; i++){
     countries.push(list.options[i].value);
@@ -474,6 +475,9 @@ function showSites(){
     }
 
     if(!country){
+        if(typed === ''){
+            
+        }
         optionsEl.hidden = true;
         return;
     }
